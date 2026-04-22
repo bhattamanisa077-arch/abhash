@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>आभाश गार्मेन्ट - टिकापुर, कैलाली</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --maroon: #7B1C2E;
+    --maroon-dark: #4E1020;
+    --maroon-light: #A3324A;
+    --gold: #C89B3C;
+    --gold-light: #F0C96B;
+    --cream: #FDF6EC;
+    --cream-dark: #F4E8D1;
+    --text-dark: #1A0A0E;
+    --text-mid: #4A2530;
+    --text-light: #8A6070;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--maroon-dark);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(200,155,60,0.08) 0px, rgba(200,155,60,0.08) 1px, transparent 1px, transparent 20px),
+      repeating-linear-gradient(-45deg, rgba(200,155,60,0.08) 0px, rgba(200,155,60,0.08) 1px, transparent 1px, transparent 20px);
+  }
+
+  .topbar {
+    background: var(--maroon);
+    text-align: center;
+    padding: 8px 20px;
+    font-size: 13px;
+    color: var(--gold-light);
+    letter-spacing: 0.5px;
+  }
+
+  .header-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 40px 20px 36px;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .logo-circle {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    border: 3px solid var(--gold);
+    background: var(--maroon);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 38px;
+    margin-bottom: 8px;
+    box-shadow: 0 0 0 6px rgba(200,155,60,0.18);
+  }
+
+  header h1 {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: clamp(28px, 6vw, 46px);
+    color: var(--gold-light);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 1px;
+  }
+
+  header h1 span {
+    color: var(--white);
+    display: block;
+    font-size: clamp(16px, 3vw, 22px);
+    font-weight: 400;
+    margin-top: 4px;
+    opacity: 0.88;
+  }
+
+  .header-tag {
+    margin-top: 6px;
+    display: inline-block;
+    background: var(--gold);
+    color: var(--maroon-dark);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 18px;
+    border-radius: 30px;
+    letter-spacing: 0.5px;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--maroon);
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0;
+    border-bottom: 3px solid var(--gold);
+  }
+
+  nav a {
+    color: var(--cream);
+    text-decoration: none;
+    padding: 13px 20px;
+    font-size: 15px;
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
+  }
+
+  nav a:hover {
+    background: var(--maroon-dark);
+    color: var(--gold-light);
+  }
+
+  /* HERO BANNER */
+  .hero {
+    background: linear-gradient(135deg, var(--maroon-dark) 0%, var(--maroon) 60%, var(--maroon-light) 100%);
+    color: white;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(200,155,60,0.12) 0%, transparent 50%),
+      radial-gradient(circle at 80% 50%, rgba(200,155,60,0.08) 0%, transparent 40%);
+  }
+
+  .hero-inner { position: relative; z-index: 1; max-width: 700px; margin: auto; }
+
+  .hero h2 {
+    font-size: clamp(22px, 5vw, 38px);
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 12px;
+  }
+
+  .hero p {
+    font-size: clamp(15px, 2.5vw, 18px);
+    opacity: 0.9;
+    line-height: 1.7;
+    margin-bottom: 28px;
+    color: var(--cream);
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--maroon-dark);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 17px;
+    padding: 14px 36px;
+    border-radius: 40px;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.25);
+  }
+
+  .cta-btn:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  /* SECTION BASE */
+  section { padding: 60px 20px; }
+
+  .section-title {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .section-title h2 {
+    font-size: clamp(22px, 4vw, 32px);
+    color: var(--maroon-dark);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .section-title .underline {
+    width: 60px; height: 4px;
+    background: var(--gold);
+    border-radius: 2px;
+    margin: 0 auto;
+  }
+
+  .section-title p {
+    color: var(--text-light);
+    font-size: 15px;
+    margin-top: 10px;
+  }
+
+  /* SERVICES */
+  .services { background: var(--white); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 24px;
+    max-width: 1000px;
+    margin: auto;
+  }
+
+  .service-card {
+    background: var(--cream);
+    border: 2px solid var(--cream-dark);
+    border-radius: 16px;
+    padding: 30px 20px 24px;
+    text-align: center;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+
+  .service-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 28px rgba(123,28,46,0.12);
+  }
+
+  .service-icon {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--maroon);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    margin: 0 auto 16px;
+    border: 3px solid var(--gold);
+  }
+
+  .service-card h3 {
+    font-size: 17px;
+    color: var(--maroon-dark);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .service-card p {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  /* WHY US */
+  .why-us { background: var(--cream-dark); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 900px;
+    margin: auto;
+  }
+
+  .why-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 24px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    border-left: 4px solid var(--maroon);
+  }
+
+  .why-num {
+    width: 36px; height: 36px; min-width: 36px;
+    border-radius: 50%;
+    background: var(--maroon);
+    color: var(--gold-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 700;
+  }
+
+  .why-card h4 { font-size: 16px; color: var(--maroon-dark); margin-bottom: 4px; }
+  .why-card p { font-size: 13px; color: var(--text-light); line-height: 1.6; }
+
+  /* GALLERY PLACEHOLDER */
+  .gallery { background: var(--white); }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    max-width: 960px;
+    margin: auto;
+  }
+
+  .gallery-item {
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    background: var(--cream-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 2px dashed var(--gold);
+    color: var(--maroon);
+    font-size: 14px;
+    text-align: center;
+    padding: 16px;
+    transition: background 0.2s;
+  }
+
+  .gallery-item:hover { background: var(--cream); }
+  .gallery-item .gi-icon { font-size: 36px; }
+
+  /* OWNER / CONTACT */
+  .contact { background: var(--maroon-dark); color: white; }
+
+  .contact .section-title h2 { color: var(--gold-light); }
+  .contact .section-title p { color: rgba(255,255,255,0.7); }
+
+  .contact-flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    max-width: 900px;
+    margin: auto;
+    justify-content: center;
+  }
+
+  .contact-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(200,155,60,0.3);
+    border-radius: 16px;
+    padding: 28px 32px;
+    flex: 1;
+    min-width: 240px;
+    max-width: 380px;
+  }
+
+  .contact-card h3 {
+    font-size: 18px;
+    color: var(--gold-light);
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(200,155,60,0.25);
+  }
+
+  .contact-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .contact-row .ci { font-size: 20px; margin-top: 2px; }
+
+  .contact-row .cl {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 2px;
+  }
+
+  .contact-row .cv {
+    font-size: 16px;
+    color: var(--white);
+    font-weight: 400;
+  }
+
+  .contact-row a {
+    color: var(--gold-light);
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 600;
+    display: block;
+  }
+
+  .contact-row a:hover { color: var(--white); }
+
+  /* OWNER BADGE */
+  .owner-badge {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(200,155,60,0.12);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(200,155,60,0.25);
+  }
+
+  .owner-avatar {
+    width: 52px; height: 52px; min-width: 52px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--maroon-dark);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 700;
+    border: 2px solid var(--gold-light);
+  }
+
+  .owner-name { font-size: 17px; font-weight: 600; color: var(--white); }
+  .owner-role { font-size: 13px; color: rgba(255,255,255,0.55); margin-top: 2px; }
+
+  /* MAP PLACEHOLDER */
+  .map-section { background: var(--cream); }
+
+  .map-box {
+    max-width: 800px;
+    margin: auto;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 3px solid var(--gold);
+  }
+
+  .map-box iframe {
+    width: 100%;
+    height: 300px;
+    border: none;
+    display: block;
+  }
+
+  .map-label {
+    background: var(--maroon);
+    color: var(--gold-light);
+    text-align: center;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--text-dark);
+    color: rgba(255,255,255,0.55);
+    text-align: center;
+    padding: 28px 20px;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  footer strong { color: var(--gold-light); }
+
+  /* FLOATING CALL BTN */
+  .float-call {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: var(--maroon);
+    color: white;
+    border-radius: 50px;
+    padding: 14px 22px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.35);
+    z-index: 999;
+    border: 2px solid var(--gold);
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .float-call:hover { background: var(--gold); color: var(--maroon-dark); transform: scale(1.04); }
+
+  @media (max-width: 600px) {
+    nav a { padding: 11px 14px; font-size: 14px; }
+    .contact-card { padding: 22px 18px; }
+    .float-call span.ft { display: none; }
+    .float-call { padding: 16px; border-radius: 50%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">📍 टिकापुर, कैलाली &nbsp;|&nbsp; 📞 9847976596 &nbsp;|&nbsp; ✂️ उत्कृष्ट सिलाई र डिजाइन सेवा</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-pattern"></div>
+  <div class="header-content">
+    <div class="logo-circle">
+      <svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Shirt outline -->
+        <path d="M8 14 L18 8 L22 14 Q26 18 30 14 L34 8 L44 14 L40 22 L36 20 L36 44 L16 44 L16 20 L12 22 Z" fill="none" stroke="#F0C96B" stroke-width="2.2" stroke-linejoin="round"/>
+        <!-- Collar -->
+        <path d="M22 14 Q26 20 30 14" stroke="#F0C96B" stroke-width="2" fill="none"/>
+      </svg>
+    </div>
+    <h1>आभाश गार्मेन्ट
+      <span>Aabhash Garment</span>
+    </h1>
+    <div class="header-tag">✨ गुणस्तरीय पोशाक, भरपर्दो सेवा</div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <a href="#services">हाम्रा सेवाहरू</a>
+  <a href="#why">हामी किन छान्ने?</a>
+  <a href="#gallery">नमूना</a>
+  <a href="#contact">सम्पर्क</a>
+  <a href="#map">स्थान</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <!-- Decorative SVG fabric pattern -->
+  <svg style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0.07;pointer-events:none" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="fabric" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="20" x2="40" y2="20" stroke="#F0C96B" stroke-width="0.8"/>
+        <line x1="20" y1="0" x2="20" y2="40" stroke="#F0C96B" stroke-width="0.8"/>
+        <circle cx="20" cy="20" r="2" fill="#F0C96B"/>
+      </pattern>
+    </defs>
+    <rect width="800" height="400" fill="url(#fabric)"/>
+    <!-- Scissors left -->
+    <g transform="translate(60,180) rotate(-30)" opacity="0.6">
+      <ellipse cx="0" cy="-18" rx="5" ry="20" fill="none" stroke="#F0C96B" stroke-width="2"/>
+      <ellipse cx="0" cy="18" rx="5" ry="20" fill="none" stroke="#F0C96B" stroke-width="2"/>
+      <line x1="-3" y1="-2" x2="60" y2="-2" stroke="#F0C96B" stroke-width="2"/>
+      <line x1="-3" y1="2" x2="60" y2="2" stroke="#F0C96B" stroke-width="2"/>
+    </g>
+    <!-- Needle & thread right -->
+    <g transform="translate(720,100)" opacity="0.5">
+      <line x1="0" y1="0" x2="-30" y2="80" stroke="#F0C96B" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="-2" cy="4" rx="4" ry="8" fill="none" stroke="#F0C96B" stroke-width="1.5" transform="rotate(-20,-2,4)"/>
+      <path d="M-30,80 Q-50,120 -20,150 Q10,180 -10,220" stroke="#F0C96B" stroke-width="1.5" fill="none" stroke-dasharray="4 4"/>
+    </g>
+  </svg>
+  <div class="hero-inner">
+    <h2>तपाईंको सपनाको पोशाक, हाम्रो हातमा!</h2>
+    <p>
+      स्कूल युनिफर्मदेखि कस्टम ड्रेससम्म — हामी तपाईंको हरेक लुगाको आवश्यकता पूरा गर्छौं।<br>
+      टिकापुर, कैलालीमा विश्वसनीय र किफायती गार्मेन्ट सेवा।
+    </p>
+    <a href="#contact" class="cta-btn">📞 अहिले सम्पर्क गर्नुहोस्</a>
+  </div>
+</div>
+
+<!-- STATS BANNER -->
+<div style="background:var(--gold); padding: 28px 20px;">
+  <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0; max-width:900px; margin:auto;">
+    <div style="flex:1; min-width:160px; text-align:center; padding: 12px 20px; border-right:1px solid rgba(78,16,32,0.2);">
+      <div style="font-size:32px; font-weight:700; color:var(--maroon-dark); line-height:1;">५+</div>
+      <div style="font-size:13px; color:var(--maroon); margin-top:4px;">वर्षको अनुभव</div>
+    </div>
+    <div style="flex:1; min-width:160px; text-align:center; padding: 12px 20px; border-right:1px solid rgba(78,16,32,0.2);">
+      <div style="font-size:32px; font-weight:700; color:var(--maroon-dark); line-height:1;">५०+</div>
+      <div style="font-size:13px; color:var(--maroon); margin-top:4px;">स्कूलसँग सम्बन्ध</div>
+    </div>
+    <div style="flex:1; min-width:160px; text-align:center; padding: 12px 20px; border-right:1px solid rgba(78,16,32,0.2);">
+      <div style="font-size:32px; font-weight:700; color:var(--maroon-dark); line-height:1;">१०००+</div>
+      <div style="font-size:13px; color:var(--maroon); margin-top:4px;">सन्तुष्ट ग्राहकहरू</div>
+    </div>
+    <div style="flex:1; min-width:160px; text-align:center; padding: 12px 20px;">
+      <div style="font-size:32px; font-weight:700; color:var(--maroon-dark); line-height:1;">५</div>
+      <div style="font-size:13px; color:var(--maroon); margin-top:4px;">विशेष सेवाहरू</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-title">
+    <h2>हाम्रा सेवाहरू</h2>
+    <div class="underline"></div>
+    <p>हामी यी विशेष सेवाहरू प्रदान गर्छौं</p>
+  </div>
+  <div class="services-grid">
+
+    <div class="service-card">
+      <div class="service-icon">🏫</div>
+      <h3>स्कूल युनिफर्म</h3>
+      <p>हरेक स्कूलको आवश्यकता अनुसार उच्च गुणस्तरको स्कूल पोशाक तयार गरिन्छ।</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">📋</div>
+      <h3>अर्डर लुगा</h3>
+      <p>तपाईंको मापदण्ड र रोजाइ अनुसार जुनसुकै लुगा अर्डरमा बनाइन्छ।</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🖨️</div>
+      <h3>डिजाइन प्रिन्ट</h3>
+      <p>कपडामा लोगो, नाम र कुनैपनि डिजाइन प्रिन्ट गर्ने सुविधा उपलब्ध छ।</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">👗</div>
+      <h3>कस्टम ड्रेस</h3>
+      <p>आफ्नो रोजाइको डिजाइन र कपडाले मनपर्दो पोशाक बनाउनुहोस्।</p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">⚽</div>
+      <h3>स्पोर्ट्स ड्रेस</h3>
+      <p>स्कूल र क्लब खेलकुदका लागि राम्रो फिट र टिकाऊ स्पोर्ट्स पोशाक।</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-us" id="why">
+  <div class="section-title">
+    <h2>हामीलाई किन छान्ने?</h2>
+    <div class="underline"></div>
+    <p>आभाश गार्मेन्टका विशेषताहरू</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-num">१</div>
+      <div>
+        <h4>उच्च गुणस्तर</h4>
+        <p>राम्रो कपडा र दक्ष कारिगरको संयोजनबाट बनेका टिकाऊ पोशाकहरू।</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">२</div>
+      <div>
+        <h4>किफायती मूल्य</h4>
+        <p>बजेट भित्रमा उत्कृष्ट पोशाक — सबैको पहुँचमा।</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">३</div>
+      <div>
+        <h4>समयमा डेलिभरी</h4>
+        <p>तोकिएको समयमा तपाईंको अर्डर तयार हुनेछ।</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">४</div>
+      <div>
+        <h4>अनुभवी टिम</h4>
+        <p>वर्षौंदेखिको अनुभव भएको सिपालु टिमद्वारा सेवा।</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">५</div>
+      <div>
+        <h4>ग्राहक सन्तुष्टि</h4>
+        <p>हरेक ग्राहकको सन्तुष्टि हाम्रो प्राथमिकता हो।</p>
+      </div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">६</div>
+      <div>
+        <h4>बल्क अर्डर सुविधा</h4>
+        <p>स्कूल, संस्था र समूहको लागि थोक मूल्यमा अर्डर।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="section-title">
+    <h2>हाम्रा कामका नमूनाहरू</h2>
+    <div class="underline"></div>
+    <p>हाम्रा उत्पादनहरू हेर्नुहोस्</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item" style="background:linear-gradient(135deg,#4E1020,#7B1C2E); border:none; color:white;">
+      <div class="gi-icon">🏫</div>
+      <div style="font-weight:600; font-size:15px;">स्कूल युनिफर्म</div>
+      <div style="font-size:12px; opacity:0.75; margin-top:4px;">सबै स्कूलका लागि</div>
+    </div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#185FA5,#378ADD); border:none; color:white;">
+      <div class="gi-icon">⚽</div>
+      <div style="font-weight:600; font-size:15px;">स्पोर्ट्स जर्सी</div>
+      <div style="font-size:12px; opacity:0.75; margin-top:4px;">खेलकुद पोशाक</div>
+    </div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#3B6D11,#639922); border:none; color:white;">
+      <div class="gi-icon">👗</div>
+      <div style="font-weight:600; font-size:15px;">कस्टम ड्रेस</div>
+      <div style="font-size:12px; opacity:0.75; margin-top:4px;">मनपर्दो डिजाइन</div>
+    </div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#854F0B,#BA7517); border:none; color:white;">
+      <div class="gi-icon">🖨️</div>
+      <div style="font-weight:600; font-size:15px;">प्रिन्ट डिजाइन</div>
+      <div style="font-size:12px; opacity:0.75; margin-top:4px;">लोगो र नाम</div>
+    </div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#534AB7,#7F77DD); border:none; color:white;">
+      <div class="gi-icon">👔</div>
+      <div style="font-weight:600; font-size:15px;">अफिस युनिफर्म</div>
+      <div style="font-size:12px; opacity:0.75; margin-top:4px;">संस्थाका लागि</div>
+    </div>
+    <div class="gallery-item" style="background:linear-gradient(135deg,#993556,#D4537E); border:none; color:white;">
+      <div class="gi-icon">🎽</div>
+      <div style="font-weight:600; font-size:15px;">टी-शर्ट प्रिन्ट</div>
+      <div style="font-size:12px; opacity:0.75; margin-top:4px;">ग्रुप अर्डर</div>
+    </div>
+  </div>
+  <p style="text-align:center; margin-top: 24px; color: var(--text-light); font-size: 14px;">
+    🖼️ थप नमूनाहरूको लागि सम्पर्क गर्नुहोस् वा हाम्रो पसलमा आउनुहोस्।
+  </p>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-title">
+    <h2>सम्पर्क गर्नुहोस्</h2>
+    <div class="underline"></div>
+    <p>अर्डर वा जानकारीका लागि हामीलाई सम्पर्क गर्नुहोस्</p>
+  </div>
+  <div class="contact-flex">
+
+    <div class="contact-card">
+      <h3>👤 Owner</h3>
+      <div class="owner-badge">
+        <div class="owner-avatar">प्र</div>
+        <div>
+          <div class="owner-name">प्रकाश भण्डारी</div>
+          <div class="owner-role">सञ्चालक — आभाश गार्मेन्ट</div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="ci">📞</div>
+        <div>
+          <div class="cl">फोन नम्बर</div>
+          <a href="tel:9847976596">9847976596</a>
+          <a href="tel:9808503879">9808503879</a>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="ci">📍</div>
+        <div>
+          <div class="cl">ठेगाना</div>
+          <div class="cv">टिकापुर, कैलाली<br>सुदूर पश्चिम प्रदेश, नेपाल</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <h3>🕐 सेवा समय</h3>
+      <div class="contact-row">
+        <div class="ci">📅</div>
+        <div>
+          <div class="cl">आइतबार — शुक्रबार</div>
+          <div class="cv">बिहान ७:०० — साँझ ७:०० बजे</div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="ci">📅</div>
+        <div>
+          <div class="cl">शनिबार</div>
+          <div class="cv">बिहान ८:०० — दिउँसो ३:०० बजे</div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="ci">📋</div>
+        <div>
+          <div class="cl">अर्डर सम्बन्धी</div>
+          <div class="cv">अर्डर दिनुभन्दा पहिले फोनमा सम्पर्क गर्नुहोस्।</div>
+        </div>
+      </div>
+      <div style="margin-top: 20px;">
+        <a href="tel:9847976596" style="display:block; text-align:center; background: var(--gold); color: var(--maroon-dark); padding: 14px; border-radius: 40px; font-size: 16px; font-weight: 700; text-decoration: none;">
+          📞 अहिले फोन गर्नुहोस्
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="map-section" id="map">
+  <div class="section-title">
+    <h2>हाम्रो स्थान</h2>
+    <div class="underline"></div>
+    <p>टिकापुर, कैलालीमा हामीलाई भेट्नुहोस्</p>
+  </div>
+  <div class="map-box">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d114.8!2d81.1215784!3d28.5288538!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39a20d003a9734a5%3A0x460ed3341ed5e1c6!2sABHASH%20GARMENTS!5e0!3m2!1sne!2snp!4v1714000000000"
+      allowfullscreen="" loading="lazy">
+    </iframe>
+    <div class="map-label">📍 आभाश गार्मेन्ट — टिकापुर, कैलाली, नेपाल</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>आभाश गार्मेन्ट</strong></p>
+  <p>टिकापुर, कैलाली, नेपाल</p>
+  <p>📞 <strong>9847976596</strong> &nbsp;|&nbsp; <strong>9808503879</strong></p>
+  <p style="margin-top: 12px; font-size: 12px;">© २०८१ आभाश गार्मेन्ट। सञ्चालक: <strong>प्रकाश भण्डारी</strong></p>
+</footer>
+
+<!-- FLOATING CALL BUTTON -->
+<a href="tel:9847976596" class="float-call">
+  <span>📞</span>
+  <span class="ft">फोन गर्नुहोस्</span>
+</a>
+
+</body>
+</html>
